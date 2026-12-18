@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+# Data
+*.db
+*.sqlite
+data/
+# Firmware secrets
+firmware/wifisense/config.h
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
