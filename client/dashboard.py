@@ -1,29 +1,18 @@
-"""Streamlit dashboard: streamlit run dashboard.py"""
-import sqlite3
+"""dashboard.py — Streamlit page: `streamlit run dashboard.py`
 
-import pandas as pd
-import streamlit as st
+Streamlit turns a plain Python script into a web page.
 
-st.set_page_config(page_title="WiFiSense AI", layout="wide")
-st.title("WiFiSense AI")
+YOUR JOB
+  1. Title.
+  2. Read the readings table from wifisense.db into a pandas DataFrame.
+  3. Line chart: signal strength over time for the 5 strongest networks.
+  4. Show the latest AI reports.
+  5. A refresh button (or look up auto-refresh).
 
-con = sqlite3.connect("wifisense.db")
-try:
-    readings = pd.read_sql("SELECT * FROM readings ORDER BY ts DESC LIMIT 5000", con)
-    reports = pd.read_sql("SELECT * FROM reports ORDER BY ts DESC LIMIT 5", con)
-except Exception:
-    st.info("No data yet. Start receiver.py and power the ESP32.")
-    st.stop()
+HINTS
+- pd.read_sql("SELECT ...", sqlite3.connect("wifisense.db"))
+- Timestamps -> pd.to_datetime(df["ts"], unit="s")
+- st.line_chart wants one column per network: look up DataFrame.pivot_table.
+"""
 
-readings["time"] = pd.to_datetime(readings["ts"], unit="s")
-top = readings.groupby("ssid")["rssi"].mean().sort_values(ascending=False).head(5).index
-
-st.subheader("Signal strength over time (dBm)")
-chart = readings[readings["ssid"].isin(top)].pivot_table(index="time", columns="ssid", values="rssi")
-st.line_chart(chart)
-
-st.subheader("Latest AI reports")
-for _, r in reports.iterrows():
-    st.markdown(f"**{r['summary']}** — {r['details']}")
-
-st.button("Refresh")
+# TODO

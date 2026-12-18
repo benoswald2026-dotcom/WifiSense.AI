@@ -1,31 +1,27 @@
-"""All the math lives here. The AI only ever sees these numbers."""
-import numpy as np
+"""stats.py — ALL the math lives here. The AI only ever sees these numbers.
+
+INPUT  rows: a list of readings like {"ssid": "Home", "rssi": -52, "channel": 6}
+       collected over a time window (many readings per network).
+OUTPUT {"window_seconds": ..., "networks": [ {...one dict per network...} ]}
+
+For each network (group the rows by ssid), compute:
+  samples              how many readings
+  mean_rssi            average signal (dBm)
+  std_rssi             standard deviation: how much the signal jumps around
+  min_rssi, max_rssi   weakest and strongest reading
+  channel              its Wi-Fi channel
+  networks_on_channel  how many networks share that channel (congestion!)
+Round to 1 decimal. Sort strongest first. Keep the top 10.
+
+HINTS
+- A dict of lists is the classic way to group: by_ssid.setdefault(ssid, []).append(row)
+- numpy: np.mean, np.std, np.min, np.max on a list of numbers.
+- Hidden networks have an empty ssid. What will you call them?
+
+CHECK YOUR WORK
+    pytest -q   (tests in client/test_stats.py)
+"""
 
 
 def compute(rows: list[dict], window_seconds: int) -> dict:
-    """rows: [{"ssid", "rssi", "channel"}] collected over the window."""
-    by_ssid: dict[str, list[dict]] = {}
-    for r in rows:
-        by_ssid.setdefault(r["ssid"] or "(hidden)", []).append(r)
-
-    channel_counts: dict[int, int] = {}
-    networks = []
-    for ssid, items in by_ssid.items():
-        rssi = np.array([i["rssi"] for i in items], dtype=float)
-        channel = items[-1]["channel"]
-        channel_counts[channel] = channel_counts.get(channel, 0) + 1
-        networks.append({
-            "ssid": ssid,
-            "channel": channel,
-            "samples": int(rssi.size),
-            "mean_rssi": round(float(rssi.mean()), 1),
-            "std_rssi": round(float(rssi.std()), 1),
-            "min_rssi": round(float(rssi.min()), 1),
-            "max_rssi": round(float(rssi.max()), 1),
-        })
-
-    for n in networks:
-        n["networks_on_channel"] = channel_counts[n["channel"]]
-
-    networks.sort(key=lambda n: n["mean_rssi"], reverse=True)
-    return {"window_seconds": window_seconds, "networks": networks[:10]}
+    raise NotImplementedError("Write me! See the notes at the top of this file.")

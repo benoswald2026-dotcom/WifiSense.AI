@@ -1,21 +1,22 @@
-"""Runs the agents, then asks the model to merge their checked reports."""
-import json
+"""supervisor.py — runs every agent, then merges their reports into one answer.
 
-from agents import run_agent
-from llm import ask_json
+YOUR JOB
+Write `analyze(stats: dict) -> dict`:
+  1. Run each agent in a list (start with ["rf", "anomaly"]) using run_agent.
+  2. Send the stats AND all the agent reports to the model with the
+     prompts/supervisor.md system prompt.
+  3. Return a dict with:
+       "summary"        short text (<= 40 characters) for the OLED
+       "details"        a few sentences for the dashboard
+       "disagreements"  list of conflicts between agents
+       "reports"        the raw agent reports
 
-AGENTS = ["rf", "anomaly"]  # add "channel", "optimize" later
+QUESTIONS TO THINK ABOUT
+- Should the supervisor's reply also be validated? What could you check?
+- What should happen if every agent failed?
+- The OLED is 128x64 pixels. How do you guarantee the summary fits?
+"""
 
 
 def analyze(stats: dict) -> dict:
-    reports = [run_agent(name, stats) for name in AGENTS]
-
-    system = open(__file__.replace("supervisor.py", "prompts/supervisor.md")).read()
-    merged = ask_json(system, json.dumps({"stats": stats, "reports": reports}, indent=2))
-
-    return {
-        "summary": str(merged.get("summary", ""))[:40],  # short enough for the OLED
-        "details": merged.get("details", ""),
-        "disagreements": merged.get("disagreements", []),
-        "reports": reports,
-    }
+    raise NotImplementedError("Write me! See the notes at the top of this file.")

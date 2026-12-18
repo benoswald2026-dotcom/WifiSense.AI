@@ -12,6 +12,8 @@ ESP32-S3 + OLED  --readings (JSON/HTTP :5000)-->  ThinkPad client  --stats (POST
 - Decisions log: [docs/decisions.md](docs/decisions.md)
 - Working with Claude: [docs/claude-workflow.md](docs/claude-workflow.md)
 
+**This repo is a blueprint.** Each file explains what it must do, with TODOs, hints and tests. I'm writing the implementation myself. Suggested order is in `CLAUDE.md` under Build order.
+
 ## Quick start
 ### Server (Surface, Ubuntu in WSL)
 ```bash

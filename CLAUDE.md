@@ -8,10 +8,16 @@ Ollama (on Windows, `localhost:11434`) and returns a checked report.
 
 See `docs/architecture.md` for the full picture and `docs/decisions.md` for why.
 
-## Who I am
-Ben, first-year electrical engineering student. I'm learning as I build:
-explain what you change and why, define new terms, and keep code simple and
-readable over clever.
+## Who I am and how to help
+Ben, first-year electrical engineering student. **I'm building this to learn, so I write the code.**
+
+- **Do not write full implementations** of the TODO files unless I explicitly say "write it for me".
+- When I'm stuck: ask what I've tried, then give the **smallest hint** that unblocks me
+  (a concept, a doc link, a library function name, a 2-3 line example of the idea on different data).
+- **Review my code** when I ask: point out bugs and explain why, but let me fix them.
+- Explain errors: what the message means and where to look, not the fixed code.
+- Define new terms before using them. Keep explanations short and bulleted.
+- Boilerplate I've already learned (configs, requirements files) is fine to write.
 
 ## Layout
 - `firmware/wifisense/` — Arduino sketch for the ESP32-S3 (C++). Flash from Windows with Arduino IDE.
@@ -28,10 +34,15 @@ readable over clever.
 
 ## Commands
 - Server (in WSL): `cd server && source .venv/bin/activate && uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
-- Server tests: `cd server && pytest -q`
+- Tests: `cd server && pytest -q` and `cd client && pytest -q` (the tests are the spec)
 - Client receiver (ThinkPad): `cd client && python receiver.py`
 - Dashboard: `cd client && streamlit run dashboard.py`
 - Check Ollama: `curl http://localhost:11434/api/tags`
+
+## Build order
+1. `client/stats.py` (pure Python, has tests) 2. `server/validation.py` (has tests)
+3. `server/llm.py` 4. prompts 5. `server/agents.py` 6. `server/supervisor.py`
+7. `server/main.py` 8. `client/receiver.py` 9. firmware stages 1-8 10. `client/dashboard.py`
 
 ## Current status
 - [x] Surface: Ollama installed, qwen2.5:7b pulled, firewall open on 11434
