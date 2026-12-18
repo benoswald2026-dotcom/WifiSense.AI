@@ -1,7 +1,6 @@
 # WifiSense.AI
 
 Wi-Fi radar readings sent to an agent team for analysis: an ESP32-S3 sensor node and a self-hosted multi-agent AI that explains what the readings mean.
-Wireless signal monitoring with an ESP32-S3 sensor node and a self-hosted multi-agent AI that explains what the readings mean.
 
 ```
 ESP32-S3 + OLED  --readings (JSON/HTTP :5000)-->  ThinkPad client  --stats (POST /analyze :8000)-->  Surface server (WSL)
